@@ -28,8 +28,19 @@ header nav{gap:26px;margin-left:auto}
 .brand:hover{text-decoration:none}
 .tools{gap:17px}
 .theme,[data-close]{display:grid;place-items:center;width:32px;height:32px;border-radius:50%}
-.theme:hover:hover,[data-close]:hover{background:var(--wash)}
-[data-theme=dark] .theme svg:first-child,html:not([data-theme=dark]) .theme svg:last-child{display:none}
+.theme{color:var(--accent);transition:background-color .18s}
+.theme:focus-visible,[data-close]:hover{background:var(--wash)}
+.theme svg{grid-area:1/1;pointer-events:none;transition:transform .38s cubic-bezier(.22,.7,.3,1),opacity .25s}
+[data-theme=dark] .theme svg:first-child{opacity:0;transform:rotate(75deg) scale(.6)}
+html:not([data-theme=dark]) .theme svg:last-child{opacity:0;transform:rotate(-75deg) scale(.6)}
+@media(hover:hover){
+ .theme:hover{background:var(--wash)}
+ .theme:hover .star{transform-box:fill-box;transform-origin:center;animation:twinkle .75s ease-in-out}
+}
+@keyframes twinkle{
+ 30%{opacity:.45;transform:scale(.7)}
+ 65%{opacity:1;transform:scale(1.15)}
+}
 .links,.more,.note,.contacts{font:600 15px/1.5 Figtree,sans-serif;gap:18px}
 .links{flex-wrap:wrap;row-gap:6px}
 .links a,.more,.note,.contacts a{display:inline-flex;align-items:center;gap:4px}

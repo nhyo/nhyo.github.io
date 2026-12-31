@@ -53,8 +53,9 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
   </a>
   <nav aria-label="Main">
     {menu.map(([key,label])=><a href={base+(key?key+'/':'')+'index.html'} aria-current={key===section?(detail?'true':'page'):undefined}>{label}</a>)}
+    <span class="cv-link"><span aria-hidden="true">|</span><a href={base+'Qiwen_Pang_CV.pdf'} target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a></span>
   </nav>
-  <div class="tools"><button class="theme" aria-label="Switch color theme" title="Switch color theme"><Icon name="moon"/><Icon name="sun"/></button></div>
+  <div class="tools"><button class="theme" aria-label="Switch color theme" title="Switch color theme"><Icon name="moon" size={22}/><Icon name="sun" size={20}/></button></div>
 </header>
 <main id="main">
   {!path&&<Home/>}

@@ -1,6 +1,8 @@
 .multi .page{display:flex;flex-direction:column;min-height:100svh}
 .multi main{flex:1}
-.multi header nav{gap:32px}
+.multi header nav{gap:clamp(16px,2.5vw,32px)}
+.cv-link{display:inline-flex;align-items:center;gap:.85em}
+.cv-link span{color:var(--muted)}
 .multi header nav a{position:relative;white-space:nowrap}
 .multi header nav [aria-current]{color:var(--accent);font-weight:700}
 .multi header nav [aria-current]:after{content:'';position:absolute;bottom:-8px;left:0;right:0;height:3px;background:var(--highlight);border-radius:3px}
@@ -170,13 +172,14 @@
  .stage .tile,.detail .tile{width:100%}
 }
 @media(max-width:540px){
- .multi header nav{gap:18px}
+ .multi header nav{gap:0;justify-content:space-between;font-size:clamp(12px,3.75vw,15px)}
+ .cv-link{gap:.5em}
  .showcase .section-title h1{max-width:7ch;font-size:32px}
  .controls{gap:10px;font-size:13px}
  .controls button{width:42px;height:42px}
 }
 @media(max-width:370px){
- .multi header nav{gap:12px;font-size:14px}
+
  .controls{gap:6px}
  .controls button{width:36px;height:36px}
  .showcase .section-title h1{font-size:27px}
