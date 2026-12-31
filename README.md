@@ -30,6 +30,7 @@ The output is in `dist/`. To view a local build offline, open `dist/index.html` 
 - Add selected papers to `src/data/publications.ts`, newest first. They appear on the Publications page and in the home page carousel. An optional `image` names a figure in `public/media/`. Set `scholar` in `src/data/profile.ts` to your Google Scholar profile.
 - The day and night illustrations and their frames are separate WebP files in `public/media/`. The component is `src/components/WallOpening.astro`, and the inner outlines are in `src/styles/aperture.css`.
 - To show a portrait in both themes, put the image in `public/media/` and set `portrait.file`, `portrait.alt` and `portrait.position` in `src/data/profile.ts`. Clear the file name to restore the illustrations.
+- All pages use `public/media/share.png` (1200 × 630) for social previews. Replace it separately when changing the portrait or affiliation, and keep `shareAlt` in `src/pages/[...page].astro` in sync.
 
 ## GitHub Pages
 

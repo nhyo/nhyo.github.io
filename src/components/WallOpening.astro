@@ -11,14 +11,31 @@ const {portrait} = profile
       {portrait.file ?
         <img class="portrait" src={media+portrait.file} alt={portrait.alt} style={{objectPosition:portrait.position}}/> :
         <>
-          <img class="day" src={media+'shinobu-day.webp'} alt="Shinobu Oshino looking up from a book by day"/>
-          <img class="night" src={media+'shinobu-night.webp'} alt="Shinobu Oshino working on her laptop at night"/>
+          <img class="day" loading="lazy" src={media+'shinobu-day.webp'} alt="Shinobu Oshino looking up from a book by day"/>
+          <img class="night" loading="lazy" src={media+'shinobu-night.webp'} alt="Shinobu Oshino working on her laptop at night"/>
         </>
       }
     </div>
   </div>
-  <img class="frame day" src={media+'wall-day.webp'} alt=""/>
-  <img class="frame night" src={media+'wall-night.webp'} alt=""/>
+  <img class="frame day" loading="lazy" src={media+'wall-day.webp'} alt=""/>
+  <img class="frame night" loading="lazy" src={media+'wall-night.webp'} alt=""/>
+  <script is:inline>
+    // Load the visible layers immediately, including when the saved theme overrides the OS.
+    const opening=document.currentScript.parentElement
+    const visible=document.documentElement.dataset.theme==='dark'?'.night':'.day'
+    for(const image of opening.querySelectorAll(visible)) image.loading='eager'
+    window.addEventListener('load',()=>{
+      if(navigator.connection?.saveData) return
+      function preloadOtherTheme(){
+        for(const image of opening.querySelectorAll('img[loading="lazy"]')){
+          image.fetchPriority='low'
+          image.loading='eager'
+        }
+      }
+      if(window.requestIdleCallback) window.requestIdleCallback(preloadOtherTheme)
+      else setTimeout(preloadOtherTheme,1500)
+    },{once:true})
+  </script>
 </div>
 <style>
   .opening {

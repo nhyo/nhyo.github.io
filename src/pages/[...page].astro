@@ -23,16 +23,34 @@ const shared=base
 const menu=[['','About'],['research','Research'],['projects','Projects'],['publications','Publications']]
 const title=detail?.name || (section==='research'?'Research interests':section==='publications'?'Selected publications':section==='projects'?'Selected projects':'')
 const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Selected publications by '+me.name+'.': section==='projects'?'Tools for writing with AI, presenting code and finding a warmer walk across campus.':'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
-const showsMap=!path||section==='projects'&&(!detail||detail.id==='map')
+const pageTitle=title?title+' · '+me.name:me.name
+const canonical=new URL(path ? path + "/" : "/", Astro.site).href
+const shareImage=new URL('/media/share.png',Astro.site).href
+const shareAlt=me.name+' — '+me.affiliation+', '+me.university+'. Human–AI Collaboration.'
 const withMedia=detail?[detail]:section==='projects'?projects:[]
 ---
 <!doctype html>
 <html lang="en" data-version="b">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <link rel="canonical" href={new URL(path ? path + "/" : "/", Astro.site)}/>
-  <title>{title?title+' · '+me.name:me.name}</title>
+  <link rel="canonical" href={canonical}/>
+  <title>{pageTitle}</title>
   <meta name="description" content={intro}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content={me.name}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:title" content={pageTitle}/>
+  <meta property="og:description" content={intro}/>
+  <meta property="og:image" content={shareImage}/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={shareAlt}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={pageTitle}/>
+  <meta name="twitter:description" content={intro}/>
+  <meta name="twitter:image" content={shareImage}/>
+  <meta name="twitter:image:alt" content={shareAlt}/>
   <link rel="stylesheet" href={shared+'fonts/type.css'}/>
   <link rel="icon" href={'data:image/svg+xml,'+encodeURIComponent(favicon)} type="image/svg+xml"/>
   <script is:inline>
@@ -140,12 +158,12 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
   </article>}
 </main>
 <footer><span>© {new Date().getFullYear()} {me.name}</span>
- {showsMap&&<a class="credit" href="https://www.openstreetmap.org/copyright">Map © OpenStreetMap contributors</a>}
+ {detail?.id==='map'&&<a class="credit" href="https://www.openstreetmap.org/copyright">Map © OpenStreetMap contributors</a>}
 </footer>
 </div>
 {withMedia.map(p=><dialog id={'media-'+p.id} aria-label={p.name}><div class="dialog-head"><strong>{p.name}</strong><button aria-label="Close preview" data-close><Icon name="close" size={22}/></button></div>
  {p.id==='code'?<video controls preload="none" poster={shared+'media/code.png'} playsinline src={shared+'media/demo.mp4'} aria-label={p.alt}></video>:<img src={shared+'media/'+p.id+'.png'} loading="lazy" alt={p.alt}/>}
- <div class="caption">{p.caption} {p.note}</div>
+ <div class="caption">{p.caption} {(detail||p.id!=='map')&&p.note}</div>
 </dialog>)}
 <script is:inline src={shared+'portfolio.js'}></script>
 </body>
