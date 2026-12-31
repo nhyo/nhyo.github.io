@@ -5,6 +5,8 @@ export const profile = {
   email:'pang0161@umn.edu',
   github:'https://github.com/nhyo',
   linkedin:'https://www.linkedin.com/in/qiwen-pang-9388a2459/',
+  // Google Scholar's front page for now. Replace it with the profile address once there is one.
+  scholar:'https://scholar.google.com/',
   university:'University of Minnesota Twin Cities',
   affiliation:'Computer Science',
   contact:'https://github.com/nhyo/nhyo/discussions',

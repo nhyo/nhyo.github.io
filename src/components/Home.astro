@@ -1,9 +1,10 @@
 ---
 import {profile as me,projects} from '../data/profile'
-import {agenda} from '../data/notes'
 import {news} from '../data/news'
+import {publications} from '../data/publications'
 import Icon from './Icon.astro'
 import WallOpening from './WallOpening.astro'
+import Reel from './Reel.astro'
 import Sketch from './Sketch.astro'
 ---
 <section class="hello">
@@ -22,28 +23,24 @@ import Sketch from './Sketch.astro'
     return <li><span>{date}</span><p>{before}{link&&<a href={link.href}>{link.label}</a>}{rest.join(link?.label)}</p></li>
   })}</ul>
 </section>}
-<a class="agenda" href="research/index.html">
-  <Sketch kind="book"/>
-  <div><h2>Research <Icon name="next" size={21}/></h2>
-  <p>{agenda}</p></div>
-</a>
-<section class="work" role="region" aria-roledescription="carousel" aria-label="Projects">
-  <div class="section-title"><h2>Projects</h2><a class="more" href={me.github}>More on GitHub <Icon name="arrow" size={16}/></a></div>
-  <div class="reel">
-    <div class="cards">{projects.map(p=><a class:list={['tile',p.id]} href={'projects/'+p.slug+'/index.html'} draggable="false">
-      <div class="picture"><img src={'./media/'+p.id+'.png'} alt="" draggable="false"/></div>
-      <div class="card-text">
-        <div class="discipline">{p.category}</div>
-        <h3>{p.name}</h3>
-        <p>{p.question}</p>
-      </div>
-    </a>)}</div>
-    <div class="reel-nav">
-      <button aria-label="Previous project" data-step="-1"><Icon name="prev" size={21}/></button>
-      <button aria-label="Next project" data-step="1"><Icon name="next" size={21}/></button>
+<Reel title="Publications" kind="publication" names={publications.map(p=>p.title)} more={['More on Google Scholar',me.scholar]}>
+  {publications.map(p=><a class="tile paper" href={p.url||'publications/index.html'} draggable="false">
+    <div class:list={['picture',{sketched:!p.image}]}>{p.image?<img src={'./media/'+p.image} alt="" draggable="false"/>:<Sketch kind="book"/>}</div>
+    <div class="card-text">
+      <div class="discipline">{p.venue}, {p.year}</div>
+      <h3>{p.title}</h3>
+      <p>{p.authors}</p>
     </div>
-  </div>
-  <div class="markers">
-    {projects.map((p,n)=><button aria-label={'Show '+p.name} data-to={n} title={p.name} aria-pressed={n===0?'true':'false'}></button>)}
-  </div>
-</section>
+  </a>)}
+  <div class="none" slot="empty"><Sketch kind="book"/><p>No publications yet. You can read about the questions I’m working on in <a href="research/index.html">Research</a>.</p></div>
+</Reel>
+<Reel title="Projects" kind="project" names={projects.map(p=>p.name)} more={['More on GitHub',me.github]}>
+  {projects.map(p=><a class:list={['tile',p.id]} href={'projects/'+p.slug+'/index.html'} draggable="false">
+    <div class="picture"><img src={'./media/'+p.id+'.png'} alt="" draggable="false"/></div>
+    <div class="card-text">
+      <div class="discipline">{p.category}</div>
+      <h3>{p.name}</h3>
+      <p>{p.question}</p>
+    </div>
+  </a>)}
+</Reel>

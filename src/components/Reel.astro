@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro'
+// One card in focus with its neighbors on both sides. startReel in public/portfolio.js runs it.
+const {title,kind,names,more}=Astro.props
+const several=names.length>1
+---
+<section class="work" role="region" aria-roledescription={several?'carousel':undefined} aria-label={title}>
+  <div class="section-title"><h2>{title}</h2><a class="more" href={more[1]}>{more[0]} <Icon name="arrow" size={16}/></a></div>
+  {names.length?<div class="reel">
+    <div class="cards"><slot/></div>
+    {several&&<div class="reel-nav">
+      <button aria-label={'Previous '+kind} data-step="-1"><Icon name="prev" size={21}/></button>
+      <button aria-label={'Next '+kind} data-step="1"><Icon name="next" size={21}/></button>
+    </div>}
+  </div>:<slot name="empty"/>}
+  {several&&<div class="markers">
+    {names.map((name:string,n:number)=><button aria-label={'Show '+name} data-to={n} title={name} aria-pressed={n===0?'true':'false'}></button>)}
+  </div>}
+</section>

@@ -47,10 +47,10 @@
     },{passive:false})
   }
 
-  // Home page: one project in focus, with its neighbors showing on both sides.
+  // Home page: one card in focus, with its neighbors showing on both sides.
   function startReel(section){
     const track=section.querySelector('.cards')
-    const count=track.children.length
+    const count=track?.children.length||0
     if(count<2)return
     // Repeat the cards until at least two sit out of view. A card changes ends there, so the loop has no visible seam.
     const originals=[...track.children]
@@ -87,7 +87,7 @@
     show(0)
     section.classList.add('ready')
 
-    // Touch screens have no hover to hold a project in place, so they only move by swipe or tap.
+    // Touch screens have no hover to hold a card in place, so they only move by swipe or tap.
     const canHover=matchMedia('(hover: hover)')
     const calm=matchMedia('(prefers-reduced-motion: reduce)')
     let hovered=false,focused=false,visible=false,timer
@@ -102,7 +102,7 @@
     }
     calm.addEventListener('change',schedule)
     canHover.addEventListener('change',schedule)
-    // Hovering or keyboard focus holds the current project. Clicks still work as usual.
+    // Hovering or keyboard focus holds the current card. Clicks still work as usual.
     section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}})
     section.addEventListener('pointerleave',()=>{hovered=false;schedule()})
     section.addEventListener('focusin',e=>{focused=e.target.matches(':focus-visible');schedule()})
@@ -129,8 +129,7 @@
     })
     onSwipe(track,move)
   }
-  const reelSection=document.querySelector('.work')
-  if(reelSection)startReel(reelSection)
+  document.querySelectorAll('.work').forEach(startReel)
 
   const carousel=document.querySelector('.showcase')
   if(!carousel)return

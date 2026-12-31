@@ -27,7 +27,7 @@ The output is in `dist/`. To view a local build offline, open `dist/index.html` 
 - Edit profile links and the project list in `src/data/profile.ts`. Project order controls the home page cards and the carousel. Each project needs a unique ID and slug, plus a matching screenshot at `public/media/<id>.png`.
 - Edit the research question, topics and project notes in `src/data/notes.ts`.
 - Edit news items in `src/data/news.ts`, newest first.
-- Add papers to `src/data/publications.ts`, newest first.
+- Add selected papers to `src/data/publications.ts`, newest first. They appear on the Publications page and in the home page carousel. An optional `image` names a figure in `public/media/`. Set `scholar` in `src/data/profile.ts` to your Google Scholar profile.
 - The day and night illustrations and their frames are separate WebP files in `public/media/`. The component is `src/components/WallOpening.astro`, and the inner outlines are in `src/styles/aperture.css`.
 - To show a portrait in both themes, put the image in `public/media/` and set `portrait.file`, `portrait.alt` and `portrait.position` in `src/data/profile.ts`. Clear the file name to restore the illustrations.
 

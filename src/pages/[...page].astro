@@ -21,8 +21,8 @@ const detail=projects.find(p=>path==='projects/'+p.slug)
 const base=path?'../'.repeat(path.split('/').length):'./'
 const shared=base
 const menu=[['','About'],['research','Research'],['projects','Projects'],['publications','Publications']]
-const title=detail?.name || (section==='research'?'Research interests':section==='publications'?'Publications':section==='projects'?'Selected projects':'')
-const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Publications by '+me.name+'.': section==='projects'?'Tools for writing with AI, presenting code and finding a warmer walk across campus.':'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
+const title=detail?.name || (section==='research'?'Research interests':section==='publications'?'Selected publications':section==='projects'?'Selected projects':'')
+const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Selected publications by '+me.name+'.': section==='projects'?'Tools for writing with AI, presenting code and finding a warmer walk across campus.':'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
 const showsMap=!path||section==='projects'&&(!detail||detail.id==='map')
 const withMedia=detail?[detail]:section==='projects'?projects:[]
 ---
@@ -85,7 +85,7 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
     </aside>
   </section>}
   {section==='publications'&&<section class="research-panel">
-    <h1>Publications</h1>
+    <h1>Selected <span>publications</span></h1>
     {publications.length?
       <ol class="papers">{publications.map(p=><li>
         <h2>{p.url?<a href={p.url}>{p.title}</a>:p.title}</h2>
@@ -93,6 +93,7 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
         <p class="venue">{p.venue}, {p.year}</p>
       </li>)}</ol>:
       <p class="lead">No publications yet. You can read about the questions I’m working on in <a href="../research/index.html">Research</a>.</p>}
+    <div class="below"><a class="more" href={me.scholar}>More on Google Scholar <Icon name="arrow" size={16}/></a></div>
   </section>}
   {path==='projects'&&<section class="showcase" role="region" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
     <div class="section-title"><h1>Selected <span>projects</span></h1>
