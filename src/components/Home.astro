@@ -1,6 +1,7 @@
 ---
 import {profile as me,projects} from '../data/profile'
 import {agenda} from '../data/notes'
+import {news} from '../data/news'
 import Icon from './Icon.astro'
 import WallOpening from './WallOpening.astro'
 import Sketch from './Sketch.astro'
@@ -9,11 +10,18 @@ import Sketch from './Sketch.astro'
     <div>
       <h1>Hi, I’m <span>Qiwen.<svg viewBox="0 0 200 16" aria-hidden="true"><path d="M3 13Q78-2 197 9Q82 7 23 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
       <p>I’m a first-year master’s student in computer science at the <a href="https://twin-cities.umn.edu/">University of Minnesota Twin Cities</a>. I’m interested in <strong>human–AI collaboration</strong>, especially how people stay in control of the tools that help them.</p>
-      <p>I explore this by building. One tool lets writers trace an AI’s suggestion back to their own sentences. Another lets instructors step away from a prepared coding demo and pick it up again.</p>
+      <p>I explore this by building. One tool lets writers trace an AI’s suggestion back to their own sentences. Another lets presenters step away from a prepared coding demo and pick it up again.</p>
       <div class="contacts"><a href={'mailto:'+me.email}><Icon name="mail"/>{me.email}</a><a href={me.github}><Icon name="github"/>GitHub</a><a href={me.linkedin}><Icon name="linkedin"/>LinkedIn</a><a href={me.contact}><Icon name="chat"/>Leave a public note</a></div>
     </div>
     <WallOpening media="./media/"/>
   </section>
+{news.length>0&&<section class="news">
+  <h2>News</h2>
+  <ul>{news.map(({date,text,link})=>{
+    const [before,...rest]=link?text.split(link.label):[text]
+    return <li><span>{date}</span><p>{before}{link&&<a href={link.href}>{link.label}</a>}{rest.join(link?.label)}</p></li>
+  })}</ul>
+</section>}
 <a class="agenda" href="research/index.html">
   <Sketch kind="book"/>
   <div><h2>Research <Icon name="next" size={21}/></h2>
@@ -37,6 +45,5 @@ import Sketch from './Sketch.astro'
   </div>
   <div class="markers">
     {projects.map((p,n)=><button aria-label={'Show '+p.name} data-to={n} title={p.name} aria-pressed={n===0?'true':'false'}></button>)}
-    <button class="autoplay" aria-label="Pause slideshow" title="Pause slideshow"><Icon name="pause" size={16}/><Icon name="play" size={16}/></button>
   </div>
 </section>

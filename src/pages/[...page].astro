@@ -22,7 +22,7 @@ const base=path?'../'.repeat(path.split('/').length):'./'
 const shared=base
 const menu=[['','About'],['research','Research'],['projects','Projects'],['publications','Publications']]
 const title=detail?.name || (section==='research'?'Research interests':section==='publications'?'Publications':section==='projects'?'Selected projects':'')
-const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Publications by '+me.name+'.': section==='projects'?projects.map(p=>p.name).join(', '):'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
+const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Publications by '+me.name+'.': section==='projects'?'Tools for writing with AI, presenting code and finding a warmer walk across campus.':'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
 const showsMap=!path||section==='projects'&&(!detail||detail.id==='map')
 const withMedia=detail?[detail]:section==='projects'?projects:[]
 ---

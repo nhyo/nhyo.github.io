@@ -13,9 +13,9 @@ export const topics = [
     title: 'Interactive systems',
     art: 'interactive',
     question: 'How can a tool follow a plan and still leave room to improvise?',
-    body: 'A question from a student can take a live coding lesson in an unexpected direction. I’m interested in how an instructor can pause, try an idea and return without losing their place.',
-    built: 'Better Live Coding replays prepared edits one step at a time. The instructor can leave the script, then restore a checkpoint and continue.',
-    next: 'Does an easy way back make instructors more willing to follow a student’s question?',
+    body: 'A question from the audience can take a live coding demo in an unexpected direction. I’m interested in how a presenter can pause, try an idea and return without losing their place.',
+    built: 'Better Live Coding replays prepared edits one step at a time. The presenter can leave the script, then restore a checkpoint and continue.',
+    next: 'Does an easy way back make presenters more willing to follow a question from the audience?',
     related: 'code'
   }
 ]
@@ -23,7 +23,7 @@ export const alsoCurious = {
   title: 'Learning and memory',
   art: 'memory',
   question: 'Could a model reason better if it remembered less?',
-  body: 'I’m also curious about how a model that learns continuously could forget incidental details while keeping the connections it needs to solve a new problem.'
+  body: 'I’d like to understand how a model that learns continuously could forget incidental details while keeping the connections it needs to solve a new problem.'
 }
 export const notes:Record<string,string[][]> = {
   writing: [
@@ -31,12 +31,12 @@ export const notes:Record<string,string[][]> = {
     ['What the writer decides', 'A pattern in old drafts is not necessarily a preference. Writers review the proposed habits and pick the examples they want to carry into a new draft. The local version keeps the article library on the writer’s computer.']
   ],
   code: [
-    ['Preparing a lesson', 'An instructor can record edits as they work or turn Git commits into steps. A single step can span several files, so a change to an interface and the code behind it can be taught together.'],
-    ['Taking a detour', 'During a presentation, Enter plays the next step. The instructor can pause to try a suggestion from the audience, then restore the checkpoint and continue. In practice mode, learners type the changes themselves and can ask for a hint.']
+    ['Preparing a demo', 'A presenter can record edits as they work or turn Git commits into steps. A single step can span several files, so a change to an interface and the code behind it can be shown together.'],
+    ['Taking a detour', 'During a presentation, Enter plays the next step. The presenter can pause to try a suggestion from the audience, then restore the checkpoint and continue. In practice mode, learners type the changes themselves and can ask for a hint.']
   ],
   map: [
     ['What counts as a good route?', 'On a cold day, a long stretch outside matters to me more than a small detour. The route planner connects indoor corridors, tunnels and skyways with outdoor footpaths. Walkers can set a limit on the longest outdoor stretch.'],
     ['Building another campus map', 'Campus Map Builder turns geographic data into the files the map and route planner use. It checks the connections between buildings. A separate example with two fictional buildings shows how the pieces fit together.'],
-    ['Before you walk', 'Some connections are inferred from the data. Live door access, construction and weather can affect whether a suggested route is usable.']
+    ['Before you walk', 'Some connections are inferred from the data. Locked doors, construction and weather can affect whether a suggested route is usable.']
   ]
 }

@@ -1,9 +1,9 @@
 /* B · interaction design */
 .b .page{max-width:1110px}
-.b header{font:500 15px DM;border:0;padding:29px 0 20px}
-.b .brand{gap:10px;font-weight:700;font-size:19px;letter-spacing:-.04em}
+.b header{font:500 15px Figtree,sans-serif;border:0;padding:29px 0 20px}
+.b .brand{gap:10px;font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:19px;letter-spacing:-.01em}
 .b .brand svg{color:var(--accent)}
-.b h1,.b h2,.b h3{letter-spacing:-.052em;font-weight:680}
+.b h1,.b h2,.b h3{letter-spacing:-.015em;font-weight:400}
 .hello{display:grid;grid-template-columns:53% 43%;gap:4%;align-items:center;margin:52px 0 68px}
 .b h1{font-size:clamp(48px,4.7vw,68px);margin-bottom:24px;line-height:1.06}
 .b h1 span{position:relative;color:var(--accent)}
@@ -12,8 +12,8 @@
 .hello p+p{margin-top:10px}
 .b .contacts{margin-top:22px;gap:25px}
 .b .contacts a{gap:8px}
-.b .contacts,.b .more,.b .links{font-family:DM;font-weight:600;font-size:14px}
-.b h2{font-size:30px;letter-spacing:-.045em}
+.b .contacts,.b .more,.b .links{font-family:Figtree,sans-serif;font-weight:600;font-size:14px}
+.b h2{font-size:30px}
 .b .section-title{margin-bottom:23px}
 .tile{display:flex;flex-direction:column}
 .tile .work-text{display:flex;flex-direction:column;flex:1}
@@ -23,8 +23,8 @@
 .tile .picture img{box-shadow:0 3px 14px #2d1a5126;border-radius:6px 6px 0 0;object-position:top}
 .tile.code .picture img{object-position:0 34%}
 .tile .picture:hover img{transform:translateY(-4px) scale(1.04)}
-.discipline{font:500 12.5px/1.4 DM;letter-spacing:.02em;color:var(--accent);margin:19px 0 7px}
-.tile h3{font-size:23px;letter-spacing:-.04em}
+.discipline{font:500 12.5px/1.4 Figtree,sans-serif;letter-spacing:.02em;color:var(--accent);margin:19px 0 7px}
+.tile h3{font-size:23px}
 .tile p{margin:9px 0 14px;font-size:15px;line-height:1.58}
 .tile .links{margin-top:auto}
 @media(max-width:1000px){

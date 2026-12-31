@@ -87,36 +87,28 @@
     show(0)
     section.classList.add('ready')
 
-    const button=section.querySelector('.autoplay')
+    // Touch screens have no hover to hold a project in place, so they only move by swipe or tap.
+    const canHover=matchMedia('(hover: hover)')
     const calm=matchMedia('(prefers-reduced-motion: reduce)')
-    let playing=!calm.matches,hovered=false,focused=false,visible=false,timer
+    let hovered=false,focused=false,visible=false,timer
     function schedule(){
       clearTimeout(timer)
-      if(!playing||hovered||focused||!visible||document.hidden)return
+      if(!canHover.matches||calm.matches||hovered||focused||!visible||document.hidden)return
       timer=setTimeout(()=>{
         track.setAttribute('aria-live','off')
         show(1)
         schedule()
       },5000)
     }
-    function setPlaying(on){
-      playing=on
-      section.classList.toggle('paused',!on)
-      const label=(on?'Pause':'Play')+' slideshow'
-      button.setAttribute('aria-label',label)
-      button.title=label
-      schedule()
-    }
-    setPlaying(playing)
-    button.onclick=()=>setPlaying(!playing)
-    calm.addEventListener('change',()=>{if(calm.matches)setPlaying(false)})
-    const reel=section.querySelector('.reel')
-    reel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}})
-    reel.addEventListener('pointerleave',()=>{hovered=false;schedule()})
+    calm.addEventListener('change',schedule)
+    canHover.addEventListener('change',schedule)
+    // Hovering or keyboard focus holds the current project. Clicks still work as usual.
+    section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}})
+    section.addEventListener('pointerleave',()=>{hovered=false;schedule()})
     section.addEventListener('focusin',e=>{focused=e.target.matches(':focus-visible');schedule()})
     section.addEventListener('focusout',()=>{focused=false;schedule()})
     document.addEventListener('visibilitychange',schedule)
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.4}).observe(reel)
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.4}).observe(section.querySelector('.reel'))
 
     for(const btn of section.querySelectorAll('[data-step]')) btn.onclick=()=>move(Number(btn.dataset.step))
     dots.forEach((dot,i)=>dot.onclick=()=>{
