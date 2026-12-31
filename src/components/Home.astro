@@ -1,5 +1,6 @@
 ---
-import {profile as me} from '../data/profile'
+import {profile as me,projects} from '../data/profile'
+import {agenda} from '../data/notes'
 import Icon from './Icon.astro'
 import WallOpening from './WallOpening.astro'
 import Sketch from './Sketch.astro'
@@ -7,22 +8,35 @@ import Sketch from './Sketch.astro'
 <section class="hello">
     <div>
       <h1>Hi, I’m <span>Qiwen.<svg viewBox="0 0 200 16" aria-hidden="true"><path d="M3 13Q78-2 197 9Q82 7 23 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-      <p>I study computer science at the <a href="https://twin-cities.umn.edu/">University of Minnesota Twin Cities</a>. I’m interested in <strong>human–AI collaboration</strong> and <strong>machine learning</strong>.</p>
-      <p>I build tools for things I do every day, from revising a draft to finding a warmer walk across campus.</p>
-      <div class="contacts"><a href={me.github}><Icon name="github"/>GitHub</a><a href={me.contact}><Icon name="chat"/>Leave a public note</a></div>
+      <p>I’m a first-year master’s student in computer science at the <a href="https://twin-cities.umn.edu/">University of Minnesota Twin Cities</a>. I’m interested in <strong>human–AI collaboration</strong>, especially how people stay in control of the tools that help them.</p>
+      <p>I explore this by building. One tool lets writers trace an AI’s suggestion back to their own sentences. Another lets instructors step away from a prepared coding demo and pick it up again.</p>
+      <div class="contacts"><a href={'mailto:'+me.email}><Icon name="mail"/>{me.email}</a><a href={me.github}><Icon name="github"/>GitHub</a><a href={me.linkedin}><Icon name="linkedin"/>LinkedIn</a><a href={me.contact}><Icon name="chat"/>Leave a public note</a></div>
     </div>
     <WallOpening media="./media/"/>
   </section>
-  
-<nav class="portals" aria-label="Explore">
- <a href="research/index.html">
+<a class="agenda" href="research/index.html">
   <Sketch kind="book"/>
   <div><h2>Research <Icon name="next" size={21}/></h2>
-  <p>Questions about human agency, learning and memory in AI systems.</p></div>
- </a>
- <a href="projects/index.html">
-  <Sketch kind="folder"/>
-  <div><h2>Projects <Icon name="next" size={21}/></h2>
-  <p>Tools for writing, teaching code and finding a warmer route across campus.</p></div>
- </a>
-</nav>
+  <p>{agenda}</p></div>
+</a>
+<section class="work" role="region" aria-roledescription="carousel" aria-label="Projects">
+  <div class="section-title"><h2>Projects</h2><a class="more" href={me.github}>More on GitHub <Icon name="arrow" size={16}/></a></div>
+  <div class="reel">
+    <div class="cards">{projects.map(p=><a class:list={['tile',p.id]} href={'projects/'+p.slug+'/index.html'} draggable="false">
+      <div class="picture"><img src={'./media/'+p.id+'.png'} alt="" draggable="false"/></div>
+      <div class="card-text">
+        <div class="discipline">{p.category}</div>
+        <h3>{p.name}</h3>
+        <p>{p.question}</p>
+      </div>
+    </a>)}</div>
+    <div class="reel-nav">
+      <button aria-label="Previous project" data-step="-1"><Icon name="prev" size={21}/></button>
+      <button aria-label="Next project" data-step="1"><Icon name="next" size={21}/></button>
+    </div>
+  </div>
+  <div class="markers">
+    {projects.map((p,n)=><button aria-label={'Show '+p.name} data-to={n} title={p.name} aria-pressed={n===0?'true':'false'}></button>)}
+    <button class="autoplay" aria-label="Pause slideshow" title="Pause slideshow"><Icon name="pause" size={16}/><Icon name="play" size={16}/></button>
+  </div>
+</section>

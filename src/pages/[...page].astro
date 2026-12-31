@@ -1,6 +1,7 @@
 ---
 import {profile as me,projects} from '../data/profile'
-import {topics,notes} from '../data/notes'
+import {agenda,topics,alsoCurious,notes} from '../data/notes'
+import {publications} from '../data/publications'
 import Icon from '../components/Icon.astro'
 import favicon from '../lilac.svg?raw'
 import Home from '../components/Home.astro'
@@ -11,7 +12,7 @@ import '../styles/layout.css'
 import '../styles/multipage.css'
 
 export function getStaticPaths(){
-  return [undefined, 'research', 'projects', ...projects.map(p=>'projects/'+p.slug)]
+  return [undefined, 'research', 'publications', 'projects', ...projects.map(p=>'projects/'+p.slug)]
     .map(page=>({params:{page}}))
 }
 const path=Astro.params.page || ''
@@ -19,9 +20,10 @@ const section=path.split('/')[0]
 const detail=projects.find(p=>path==='projects/'+p.slug)
 const base=path?'../'.repeat(path.split('/').length):'./'
 const shared=base
-const menu=[['','Home'],['research','Research'],['projects','Projects']]
-const title=detail?.name || (section==='research'?'Research interests':section==='projects'?'Selected projects':'Home')
-const intro=detail?.brief || (section==='research'?'Questions about human–AI collaboration, interactive systems and continual learning.': section==='projects'?projects.map(p=>p.name).join(', '):'Computer science at the University of Minnesota Twin Cities.')
+const menu=[['','About'],['research','Research'],['projects','Projects'],['publications','Publications']]
+const title=detail?.name || (section==='research'?'Research interests':section==='publications'?'Publications':section==='projects'?'Selected projects':'')
+const intro=detail?.brief || (section==='research'?agenda:section==='publications'?'Publications by '+me.name+'.': section==='projects'?projects.map(p=>p.name).join(', '):'First-year master’s student in computer science at the University of Minnesota Twin Cities, interested in human–AI collaboration.')
+const showsMap=!path||section==='projects'&&(!detail||detail.id==='map')
 const withMedia=detail?[detail]:section==='projects'?projects:[]
 ---
 <!doctype html>
@@ -29,7 +31,7 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="canonical" href={new URL(path ? path + "/" : "/", Astro.site)}/>
-  <title>{title} · {me.name}</title>
+  <title>{title?title+' · '+me.name:me.name}</title>
   <meta name="description" content={intro}/>
   <link rel="stylesheet" href={shared+'fonts/type.css'}/>
   <link rel="icon" href={'data:image/svg+xml,'+encodeURIComponent(favicon)} type="image/svg+xml"/>
@@ -51,7 +53,6 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
   </a>
   <nav aria-label="Main">
     {menu.map(([key,label])=><a href={base+(key?key+'/':'')+'index.html'} aria-current={key===section?(detail?'true':'page'):undefined}>{label}</a>)}
-    <a href={me.github}>GitHub <Icon name="arrow" size={13}/></a>
   </nav>
   <div class="tools"><button class="theme" aria-label="Switch color theme" title="Switch color theme"><Icon name="moon"/><Icon name="sun"/></button></div>
 </header>
@@ -59,14 +60,39 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
   {!path&&<Home/>}
   {section==='research'&&<section class="research-panel">
     <h1>Research <span>interests</span></h1>
+    <p class="lead">{agenda}</p>
     <div class="topics">{topics.map(topic=>{
       const project=projects.find(p=>p.id===topic.related)
       return <article>
         <div><Sketch kind={topic.art}/><h2>{topic.title}</h2></div>
         <div><h3>{topic.question}</h3><p>{topic.body}</p>
-        {project&&<a class="more" href={'../projects/'+project.slug+'/index.html'}>{project.name}<Icon name="next"/></a>}</div>
+        <div class="topic-foot">
+          {project&&<a class="more" href={'../projects/'+project.slug+'/index.html'}>{project.name}<Icon name="next"/></a>}
+          <details>
+            <summary aria-label={'So far and next question: '+topic.title} title="So far and next question"><Icon name="down" size={18}/></summary>
+            <dl>
+              <dt>So far</dt><dd>{topic.built}</dd>
+              <dt>Next question</dt><dd>{topic.next}</dd>
+            </dl>
+          </details>
+        </div></div>
       </article>
     })}</div>
+    <aside class="also">
+      <Sketch kind={alsoCurious.art}/>
+      <div><h2>Also curious about: {alsoCurious.title.toLowerCase()}</h2>
+      <p><strong>{alsoCurious.question}</strong> {alsoCurious.body}</p></div>
+    </aside>
+  </section>}
+  {section==='publications'&&<section class="research-panel">
+    <h1>Publications</h1>
+    {publications.length?
+      <ol class="papers">{publications.map(p=><li>
+        <h2>{p.url?<a href={p.url}>{p.title}</a>:p.title}</h2>
+        <p>{p.authors}</p>
+        <p class="venue">{p.venue}, {p.year}</p>
+      </li>)}</ol>:
+      <p class="lead">No publications yet. You can read about the questions I’m working on in <a href="../research/index.html">Research</a>.</p>}
   </section>}
   {path==='projects'&&<section class="showcase" role="region" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
     <div class="section-title"><h1>Selected <span>projects</span></h1>
@@ -112,7 +138,7 @@ const withMedia=detail?[detail]:section==='projects'?projects:[]
   </article>}
 </main>
 <footer><span>© {new Date().getFullYear()} {me.name}</span>
- {withMedia.some(p=>p.id==='map')&&<a class="credit" href="https://www.openstreetmap.org/copyright">Map © OpenStreetMap contributors</a>}
+ {showsMap&&<a class="credit" href="https://www.openstreetmap.org/copyright">Map © OpenStreetMap contributors</a>}
 </footer>
 </div>
 {withMedia.map(p=><dialog id={'media-'+p.id} aria-label={p.name}><div class="dialog-head"><strong>{p.name}</strong><button aria-label="Close preview" data-close><Icon name="close" size={22}/></button></div>

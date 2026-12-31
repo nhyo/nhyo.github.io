@@ -1,25 +1,30 @@
+export const agenda = 'How can people stay in control when AI and automation help them write, teach and learn?'
 export const topics = [
   {
     title: 'Human–AI collaboration',
     art: 'talk',
     question: 'When an AI says a phrase sounds like me, which sentences led it there?',
     body: 'A habit I like in a personal essay might be out of place in a lab report. I’m interested in how writers can inspect the examples behind a suggestion and decide when it applies.',
+    built: 'Writing Lab checks each proposed writing habit against passages the writer chose. The writer decides which habits to keep.',
+    next: 'Does seeing the original sentences change which suggestions writers accept?',
     related: 'writing'
   },
   {
     title: 'Interactive systems',
     art: 'interactive',
     question: 'How can a tool follow a plan and still leave room to improvise?',
-    body: 'A question from a student can take a live coding lesson in an unexpected direction. I’m exploring how an instructor might pause, try an idea in the editor and return to the demonstration without losing their place.',
+    body: 'A question from a student can take a live coding lesson in an unexpected direction. I’m interested in how an instructor can pause, try an idea and return without losing their place.',
+    built: 'Better Live Coding replays prepared edits one step at a time. The instructor can leave the script, then restore a checkpoint and continue.',
+    next: 'Does an easy way back make instructors more willing to follow a student’s question?',
     related: 'code'
-  },
-  {
-    title: 'Learning and memory',
-    art: 'memory',
-    question: 'Could a model reason better if it remembered less?',
-    body: 'I’m curious about neural architectures that learn continuously. One question I’d like to investigate is how a model could forget incidental details while preserving the connections it needs to solve a new problem.'
   }
 ]
+export const alsoCurious = {
+  title: 'Learning and memory',
+  art: 'memory',
+  question: 'Could a model reason better if it remembered less?',
+  body: 'I’m also curious about how a model that learns continuously could forget incidental details while keeping the connections it needs to solve a new problem.'
+}
 export const notes:Record<string,string[][]> = {
   writing: [
     ['Where a suggestion comes from', 'Writing Lab starts with articles the writer chooses. The writer can group essays and technical notes separately, compare their sentence lengths and check a proposed writing habit against the original passages.'],
