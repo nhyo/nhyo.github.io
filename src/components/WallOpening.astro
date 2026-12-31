@@ -5,14 +5,17 @@ const {media} = Astro.props as {media:string}
 const {portrait} = profile
 ---
 <div class="opening">
-  <div class:list={["scene",{study:!portrait.file}]}>
-    {portrait.file ?
-      <img class="portrait" src={media+portrait.file} alt={portrait.alt} style={{objectPosition:portrait.position}}/> :
-      <>
-        <img class="day" src={media+'shinobu-day.webp'} alt="Shinobu Oshino looking up from a book by day"/>
-        <img class="night" src={media+'shinobu-night.webp'} alt="Shinobu Oshino working on her laptop at night"/>
-      </>
-    }
+  <div class="scene">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class:list={["subject",{study:!portrait.file}]}>
+      {portrait.file ?
+        <img class="portrait" src={media+portrait.file} alt={portrait.alt} style={{objectPosition:portrait.position}}/> :
+        <>
+          <img class="day" src={media+'shinobu-day.webp'} alt="Shinobu Oshino looking up from a book by day"/>
+          <img class="night" src={media+'shinobu-night.webp'} alt="Shinobu Oshino working on her laptop at night"/>
+        </>
+      }
+    </div>
   </div>
   <img class="frame day" src={media+'wall-day.webp'} alt=""/>
   <img class="frame night" src={media+'wall-night.webp'} alt=""/>
@@ -24,11 +27,11 @@ const {portrait} = profile
     aspect-ratio:560/410;
     width:100%;
   }
-  .frame,.scene,.portrait {position:absolute;inset:0;width:100%;height:100%}
-  .frame {pointer-events:none}
+  .frame,.scene,.subject,.portrait {position:absolute;inset:0;width:100%;height:100%}
+  .frame,.scene>* {pointer-events:none}
   .portrait {object-fit:cover}
-  .scene {background:radial-gradient(ellipse at 54% 60%,#fff8ed 8%,#faf5ff 68%,#efe7fc)}
-  :global([data-theme=dark]) .scene {background:radial-gradient(ellipse at 54% 60%,#3b2559 10%,#180f29 59%,#130f20)}
+  .backdrop {position:absolute;inset:0;background:radial-gradient(ellipse at 54% 60%,#fff8ed 8%,#faf5ff 68%,#efe7fc)}
+  :global([data-theme=dark]) .backdrop {background-image:radial-gradient(ellipse at 54% 60%,#3b2559 10%,#180f29 59%,#130f20)}
   .study::before {content:"";position:absolute;inset:84.8% 0 0;background:linear-gradient(180deg,#d69874,#e3ad88 18%,#ffd3ad 100%)}
   :global([data-theme=dark]) .study::before {background:linear-gradient(180deg,#7a4156,#5e344c 25%,#41263d)}
   .study img {
@@ -37,6 +40,10 @@ const {portrait} = profile
     mask-composite:add;
   }
   img {display:block}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .backdrop {inset:-5%}
+    .subject,.backdrop {will-change:transform}
+  }
   :global([data-theme=dark]) .day,:global(html:not([data-theme=dark])) .night {display:none}
   @media(max-width:760px){.opening{width:min(96%,410px);margin:7px auto 0}}
 </style>

@@ -18,6 +18,69 @@
     reflectTheme()
   }
   reflectTheme()
+  function startParallax(scene){
+    const motion=matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
+    const subject=scene.querySelector('.subject')
+    const backdrop=scene.querySelector('.backdrop')
+    const x={value:0,target:0,speed:0},y={value:0,target:0,speed:0}
+    let frame=0,last=0,leaveTimer
+
+    // Critically damped motion keeps velocity continuous when the pointer reverses.
+    function advance(axis,dt){
+      const rate=19
+      const error=axis.value-axis.target
+      const slope=axis.speed+rate*error
+      const decay=Math.exp(-rate*dt)
+      axis.value=axis.target+(error+slope*dt)*decay
+      axis.speed=(axis.speed-rate*slope*dt)*decay
+      if(Math.abs(axis.value-axis.target)<.0005&&Math.abs(axis.speed)<.01){
+        axis.value=axis.target
+        axis.speed=0
+      }
+    }
+    function draw(now){
+      const dt=Math.min(50,Math.max(0,now-last))/1000
+      last=now
+      advance(x,dt)
+      advance(y,dt)
+      subject.style.transform=`translate3d(${-1.13*x.value}%,${-1.01*y.value}%,0)`
+      backdrop.style.transform=`translate3d(${-1.91*x.value}%,${-1.73*y.value}%,0)`
+      const moving=x.value!==x.target||y.value!==y.target||x.speed!==0||y.speed!==0
+      frame=moving?requestAnimationFrame(draw):0
+    }
+    function aim(left,top){
+      x.target=left
+      y.target=top
+      if(frame)return
+      last=performance.now()
+      frame=requestAnimationFrame(draw)
+    }
+    function followMouse(event){
+      if(event.pointerType!=='mouse'||!motion.matches)return
+      clearTimeout(leaveTimer)
+      const box=scene.getBoundingClientRect()
+      aim((event.clientX-box.left)/box.width*2-1,(event.clientY-box.top)/box.height*2-1)
+    }
+    function reset(){
+      clearTimeout(leaveTimer)
+      cancelAnimationFrame(frame)
+      frame=0
+      for(const axis of [x,y])axis.target=axis.value=axis.speed=0
+      subject.style.removeProperty('transform')
+      backdrop.style.removeProperty('transform')
+    }
+    scene.addEventListener('pointerenter',followMouse)
+    scene.addEventListener('pointermove',followMouse)
+    scene.addEventListener('pointerleave',event=>{
+      // Ignore brief crossings of the jagged edge.
+      if(event.pointerType==='mouse'&&motion.matches)leaveTimer=setTimeout(()=>aim(0,0),65)
+    })
+    scene.addEventListener('pointercancel',reset)
+    motion.addEventListener('change',()=>{if(!motion.matches)reset()})
+    window.addEventListener('blur',reset)
+  }
+  const scene=document.querySelector('.opening .scene')
+  if(scene)startParallax(scene)
   document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=e=>{
     e.preventDefault()
     const dlg=document.getElementById('media-'+btn.dataset.open)
