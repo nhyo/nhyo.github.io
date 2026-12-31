@@ -1,0 +1,11 @@
+---
+import type {Project} from '../data/profile'
+import Icon from './Icon.astro'
+const {p,shared}=Astro.props as {p:Project,shared:string}
+---
+<div class:list={['tile',p.id]}>
+  <button class="picture" data-open={p.id} aria-label={p.id==='code'?'Play Better Live Coding demo':'Enlarge '+p.name+' screenshot'}>
+    <img src={shared+'media/'+p.id+'.png'} alt={p.alt} draggable="false"/>
+    <span class="enlarge"><Icon name={p.id==='code'?'play':'zoom'} size={20}/></span>
+  </button>
+</div>

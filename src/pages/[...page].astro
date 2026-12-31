@@ -1,0 +1,125 @@
+---
+import {profile as me,projects} from '../data/profile'
+import {topics,notes} from '../data/notes'
+import Icon from '../components/Icon.astro'
+import favicon from '../lilac.svg?raw'
+import Home from '../components/Home.astro'
+import Sketch from '../components/Sketch.astro'
+import ProjectMedia from '../components/ProjectMedia.astro'
+import '../styles/main.css'
+import '../styles/layout.css'
+import '../styles/multipage.css'
+
+export function getStaticPaths(){
+  return [undefined, 'research', 'projects', ...projects.map(p=>'projects/'+p.slug)]
+    .map(page=>({params:{page}}))
+}
+const path=Astro.params.page || ''
+const section=path.split('/')[0]
+const detail=projects.find(p=>path==='projects/'+p.slug)
+const base=path?'../'.repeat(path.split('/').length):'./'
+const shared=base
+const menu=[['','Home'],['research','Research'],['projects','Projects']]
+const title=detail?.name || (section==='research'?'Research interests':section==='projects'?'Selected projects':'Home')
+const intro=detail?.brief || (section==='research'?'Questions about human–AI collaboration, interactive systems and continual learning.': section==='projects'?projects.map(p=>p.name).join(', '):'Computer science at the University of Minnesota Twin Cities.')
+const withMedia=detail?[detail]:section==='projects'?projects:[]
+---
+<!doctype html>
+<html lang="en" data-version="b">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="canonical" href={new URL(path ? path + "/" : "/", Astro.site)}/>
+  <title>{title} · {me.name}</title>
+  <meta name="description" content={intro}/>
+  <link rel="stylesheet" href={shared+'fonts/type.css'}/>
+  <link rel="icon" href={'data:image/svg+xml,'+encodeURIComponent(favicon)} type="image/svg+xml"/>
+  <script is:inline>
+    const html=document.documentElement
+    const query=new URLSearchParams(location.search)
+    let pref=location.protocol==='file:' ? query.get('theme') : null
+    try{pref ||=localStorage.getItem('qp-theme')}catch{}
+    html.dataset.theme=['light','dark'].includes(pref)?pref:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
+    html.classList.add('js')
+  </script>
+</head>
+<body class="b multi" id="top">
+<a href="#main" class="skip">Skip to content</a>
+<div class="page">
+<header>
+  <a class="brand" href={base+'index.html'} aria-label={me.name+', home'}>
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M17 23c8-2 12-20 2-20C8 3 1 25 11 25s13-14 8-14c-6 0-5 20 9 17"/></svg><span>{me.name}</span>
+  </a>
+  <nav aria-label="Main">
+    {menu.map(([key,label])=><a href={base+(key?key+'/':'')+'index.html'} aria-current={key===section?(detail?'true':'page'):undefined}>{label}</a>)}
+    <a href={me.github}>GitHub <Icon name="arrow" size={13}/></a>
+  </nav>
+  <div class="tools"><button class="theme" aria-label="Switch color theme" title="Switch color theme"><Icon name="moon"/><Icon name="sun"/></button></div>
+</header>
+<main id="main">
+  {!path&&<Home/>}
+  {section==='research'&&<section class="research-panel">
+    <h1>Research <span>interests</span></h1>
+    <div class="topics">{topics.map(topic=>{
+      const project=projects.find(p=>p.id===topic.related)
+      return <article>
+        <div><Sketch kind={topic.art}/><h2>{topic.title}</h2></div>
+        <div><h3>{topic.question}</h3><p>{topic.body}</p>
+        {project&&<a class="more" href={'../projects/'+project.slug+'/index.html'}>{project.name}<Icon name="next"/></a>}</div>
+      </article>
+    })}</div>
+  </section>}
+  {path==='projects'&&<section class="showcase" role="region" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
+    <div class="section-title"><h1>Selected <span>projects</span></h1>
+      {projects.length>1&&<div class="controls">
+       <button aria-label="Previous project" data-step="-1"><Icon name="prev" size={21}/></button>
+       <span class="position"><strong id="number">01</strong> / {String(projects.length).padStart(2,'0')}</span>
+       <button aria-label="Next project" data-step="1"><Icon name="next" size={21}/></button>
+      </div>}
+    </div>
+    <div class="stage" aria-live="polite" aria-atomic="true">
+      {projects.map((p,i)=><article data-project={p.slug} role="group" aria-roledescription="slide" aria-label={i+1+' of '+projects.length}>
+        <ProjectMedia p={p} shared={shared}/>
+        <div class="copy">
+          <div class="discipline">{p.category}</div>
+          <h2><a href={p.slug+'/index.html'}>{p.name}</a></h2>
+          <p>{p.intro}</p>
+          <div class="links">
+            <a class="read" href={p.slug+'/index.html'}>View project <Icon name="next"/></a>
+            {p.links.slice(0,2).map(([label,url])=><a href={url} data-open={url==='#video'?p.id:undefined}>{label} <Icon name={url==='#video'?'play':'arrow'} size={14}/></a>)}
+          </div>
+        </div>
+      </article>)}
+    </div>
+    <div class="below">
+      {projects.length>1&&<div class="markers" role="group" aria-label="Go to a project">
+        {projects.map((p,n)=><button aria-label={'Show '+p.name} data-to={n} title={p.name} aria-pressed={n===0}></button>)}
+      </div>}
+      <a class="more" href={me.github}>More projects on GitHub <Icon name="arrow" size={16}/></a>
+    </div>
+  </section>}
+  {detail&&<article class="detail">
+    <a class="return-link" href={'../index.html#'+detail.slug}><Icon name="prev" size={16}/> All projects</a>
+    <div class="project-lead">
+      <div><div class="discipline">{detail.category}</div><h1>{detail.name}</h1><p>{detail.intro}</p>
+       <div class="links">
+         {detail.links.map(([title,url])=><a href={url} data-open={url==='#video'?detail.id:undefined}>{title} <Icon name={url==='#video'?'play':'arrow'} size={15}/></a>)}
+         {detail.id==='map'&&<a href="https://nhyo.github.io/campus-map-example/">Sample campus <Icon name="arrow" size={15}/></a>}
+       </div>
+      </div>
+      <figure><ProjectMedia p={detail} shared={shared}/><figcaption>{detail.caption} {detail.note}</figcaption></figure>
+    </div>
+    <div class="explain">{notes[detail.id]?.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}</div>
+  </article>}
+</main>
+<footer><span>© {new Date().getFullYear()} {me.name}</span>
+ {withMedia.some(p=>p.id==='map')&&<a class="credit" href="https://www.openstreetmap.org/copyright">Map © OpenStreetMap contributors</a>}
+</footer>
+</div>
+{withMedia.map(p=><dialog id={'media-'+p.id} aria-label={p.name}><div class="dialog-head"><strong>{p.name}</strong><button aria-label="Close preview" data-close><Icon name="close" size={22}/></button></div>
+ {p.id==='code'?<video controls preload="none" poster={shared+'media/code.png'} playsinline src={shared+'media/demo.mp4'} aria-label={p.alt}></video>:<img src={shared+'media/'+p.id+'.png'} loading="lazy" alt={p.alt}/>}
+ <div class="caption">{p.caption} {p.note}</div>
+</dialog>)}
+<script is:inline src={shared+'portfolio.js'}></script>
+</body>
+</html>
+

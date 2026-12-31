@@ -1,0 +1,41 @@
+---
+const {kind}=Astro.props
+---
+<svg class="sketch" viewBox="0 0 100 86" aria-hidden="true" fill="none" stroke="#34313b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="50" cy="72" rx="42" ry="6" fill="#e6e7ea" stroke="none"/>
+ {kind==='book'&&<g>
+  <path d="M6 25q25-9 43 1 20-10 43-2v43q-23-3-42 5Q31 64 6 68Z" fill="#c5b4e3"/>
+  <path d="M12 18q17-4 37 6 16-11 37-7l1 44q-20-3-37 7-17-10-38-7Z" fill="#fffdf1"/>
+  <path d="M49 24l1 44M19 29l20 3m-20 6 18 3m-17 6 21 4m16-19 19-5m-18 13 13-3m-13 12 11-3" stroke-width="1.8"/>
+  <path d="m62 21 9-3v16l-5-3-4 5Z" fill="#ffc56e"/>
+  <path d="m76 39 14-26q4-4 8 4L83 43l-8 6Z" fill="#f6b961"/><path d="m77 39 6 4m4-24 7 4"/>
+ </g>}
+ {kind==='folder'&&<g>
+  <path d="M10 60 6 21q-1-6 5-6h24l8 9 34 1q6 0 6 6l-1 38H16Z" fill="#aca0ce"/>
+  <path d="m20 59-3-32 46-6 6 33Z" fill="#fffcf2"/>
+  <path d="m29 48 3-36 45 4-4 41Z" fill="#fffdf5"/>
+  <path d="m43 21 22 2m-23 5 16 1" stroke-width="1.7"/>
+  <path d="m12 65 6-24q1-5 6-5l64-1q5 0 4 5l-9 27q-1 4-5 4H16Q10 70 12 65Z" fill="#d3c8ee"/>
+  <path d="m42 47-7 6 6 5m17-11 6 5-8 6m-9 2 6-15" stroke-width="2.7"/>
+  <path d="M88 22l7-5m-12-2 2-8"/>
+ </g>}
+ {kind==='memory'&&<g>
+  <path d="M25 65C2 47 15 17 41 14c38-5 56 24 35 47Q52 80 25 65" fill="#e5e1ef"/>
+  <path d="m22 40 21-18 27 5-18 19-30-6 11 21 19-15 22 15-4-34M43 22l9 24" />
+  {[[22,40],[43,22],[70,27],[52,46],[33,61],[74,61]].map(([x,y],n)=><circle cx={x} cy={y} r="6" fill={n===3?'#fbbf65':'#fffef7'}/>)}
+  <path d="m81 14 5-8m0 15 9-3M7 55l-4 3"/>
+ </g>}
+ {kind==='talk'&&<g>
+  <path d="M8 33C8 8 64 1 67 30q1 23-36 24L16 64l3-15Q8 44 8 33" fill="#ded5f0"/>
+  <path d="M20 28h32M21 36h19"/>
+  <path d="M39 48c1-24 54-25 54-1q1 10-10 17l5 10-17-5q-32 4-32-21" fill="#fffbee"/>
+  <path d="m67 37 3 10 10 3-10 3-4 10-3-10-10-4 10-2Z" fill="#fac46b"/>
+ </g>}
+ {kind==='interactive'&&<g>
+  <rect x="10" y="15" width="73" height="52" rx="5" fill="#fffdf1"/>
+  <path d="M10 28h72M18 22h1m6 0h1m6 0h1"/>
+  <rect x="19" y="36" width="33" height="22" rx="3" fill="#c7b9e5"/>
+  <path d="m42 48 27 9-10 4 10 12-6 4-9-12-6 8Z" fill="#f9be66"/>
+  <path d="M69 37h5m-5 7h5m14-30 4-5m-3 13 8-1"/>
+ </g>}
+</svg>

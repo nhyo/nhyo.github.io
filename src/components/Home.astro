@@ -1,0 +1,28 @@
+---
+import {profile as me} from '../data/profile'
+import Icon from './Icon.astro'
+import WallOpening from './WallOpening.astro'
+import Sketch from './Sketch.astro'
+---
+<section class="hello">
+    <div>
+      <h1>Hi, I’m <span>Qiwen.<svg viewBox="0 0 200 16" aria-hidden="true"><path d="M3 13Q78-2 197 9Q82 7 23 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+      <p>I study computer science at the <a href="https://twin-cities.umn.edu/">University of Minnesota Twin Cities</a>. I’m interested in <strong>human–AI collaboration</strong> and <strong>machine learning</strong>.</p>
+      <p>I build tools for things I do every day, from revising a draft to finding a warmer walk across campus.</p>
+      <div class="contacts"><a href={me.github}><Icon name="github"/>GitHub</a><a href={me.contact}><Icon name="chat"/>Leave a public note</a></div>
+    </div>
+    <WallOpening media="./media/"/>
+  </section>
+  
+<nav class="portals" aria-label="Explore">
+ <a href="research/index.html">
+  <Sketch kind="book"/>
+  <div><h2>Research <Icon name="next" size={21}/></h2>
+  <p>Questions about human agency, learning and memory in AI systems.</p></div>
+ </a>
+ <a href="projects/index.html">
+  <Sketch kind="folder"/>
+  <div><h2>Projects <Icon name="next" size={21}/></h2>
+  <p>Tools for writing, teaching code and finding a warmer route across campus.</p></div>
+ </a>
+</nav>

@@ -1,0 +1,65 @@
+/* B · interaction design */
+.b .page{max-width:1110px}
+.b header{font:500 15px DM;border:0;padding:29px 0 20px}
+.b .brand{gap:10px;font-weight:700;font-size:19px;letter-spacing:-.04em}
+.b .brand svg{color:var(--accent)}
+.b h1,.b h2,.b h3{letter-spacing:-.052em;font-weight:680}
+.hello{display:grid;grid-template-columns:53% 43%;gap:4%;align-items:center;margin:52px 0 68px}
+.b h1{font-size:clamp(48px,4.7vw,68px);margin-bottom:24px;line-height:1.06}
+.b h1 span{position:relative;color:var(--accent)}
+.b h1 svg{position:absolute;width:97%;bottom:-1px;left:0;color:var(--highlight)}
+.hello p{max-width:54ch;font-size:clamp(17px,1.35vw,19px);line-height:1.58;letter-spacing:-.013em}
+.hello p+p{margin-top:10px}
+.b .contacts{margin-top:22px;gap:25px}
+.b .contacts a{gap:8px}
+.b .contacts,.b .more,.b .links{font-family:DM;font-weight:600;font-size:14px}
+.b h2{font-size:30px;letter-spacing:-.045em}
+.b .section-title{margin-bottom:23px}
+.tile{display:flex;flex-direction:column}
+.tile .work-text{display:flex;flex-direction:column;flex:1}
+.tile .picture{border-radius:13px;aspect-ratio:1.58;background:var(--lilac);padding:7% 7% 0}
+.tile.code .picture{background:var(--periwinkle)}
+.tile.map .picture{background:var(--mauve)}
+.tile .picture img{box-shadow:0 3px 14px #2d1a5126;border-radius:6px 6px 0 0;object-position:top}
+.tile.code .picture img{object-position:0 34%}
+.tile .picture:hover img{transform:translateY(-4px) scale(1.04)}
+.discipline{font:500 12.5px/1.4 DM;letter-spacing:.02em;color:var(--accent);margin:19px 0 7px}
+.tile h3{font-size:23px;letter-spacing:-.04em}
+.tile p{margin:9px 0 14px;font-size:15px;line-height:1.58}
+.tile .links{margin-top:auto}
+@media(max-width:1000px){
+.page{width:92%}
+.b h2{font-size:26px}.hello{margin:35px 0 47px}
+}
+@media(max-width:760px){
+.page{width:89%}
+.b header{padding:16px 0;gap:9px;flex-wrap:wrap}
+.brand{order:0}.tools{order:1;margin-left:auto;gap:7px}
+header nav{order:2;margin:0;width:100%;justify-content:flex-start;gap:24px;font-size:15px;padding-top:5px}
+.b header{border-bottom:1px solid var(--line)}
+.hello{grid-template-columns:1fr;gap:8px;margin:33px 0 31px}
+.hello p{font-size:17px}.b h1{font-size:45px;margin-bottom:20px}
+.b .contacts{margin-top:17px;gap:20px}
+.b .section-title{margin-bottom:18px}
+.tile .links{gap:17px;font-size:14px}
+.tile .picture{aspect-ratio:1.78;padding:6% 7% 0}
+footer{margin-top:35px}
+}
+@media(max-width:510px){
+.b h2{font-size:23px}
+.b .more{font-size:13px}
+.b .brand{font-size:17px;gap:5px}
+.b .brand svg{width:27px}
+}
+@media(max-width:370px){
+.b h2{font-size:21px}
+.b .contacts{font-size:13px;gap:14px}
+.hello h1{font-size:40px}
+.tools{gap:2px}
+.b .section-title{align-items:baseline;flex-wrap:wrap;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+:root{scroll-behavior:auto}
+*,*::after,*::before{transition:none!important;animation:none!important}
+}
+footer{gap:12px;flex-wrap:wrap}.credit{font-size:13px}@media(max-width:560px){.credit{order:3;width:100%}}
